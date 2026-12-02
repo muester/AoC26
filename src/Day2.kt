@@ -4,16 +4,6 @@ class Day2 {
 
     val file = File("input/Day2.txt")
 
-    fun translateChar(char: Char): Int = when (char) {
-        'r' -> 0
-        'o' -> 1
-        'y' -> 2
-        'g' -> 3
-        'b' -> 4
-        'v' -> 5
-        else -> throw IllegalArgumentException("Unknown color $char!")
-    }
-
     fun calculateResult(input: List<Int>): Int {
 
         var last = 0
@@ -28,7 +18,9 @@ class Day2 {
 
     fun solve() {
 
-        val partOneInput = file.readText().map { ch -> translateChar(ch) }
+        val translationTable = mapOf('r' to 0, 'o' to 1, 'y' to 2, 'g' to 3, 'b' to 4, 'v' to 5)
+
+        val partOneInput = file.readText().map { ch -> translationTable[ch]!!}
         val partTwoInput = partOneInput.sortedByDescending { (it + 6) % 7}
 
         val p1 = calculateResult(partOneInput)
